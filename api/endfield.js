@@ -1,9 +1,11 @@
 // /api/endfield.js
 //
-// Vercel serverless function - Arknights: Endfield hesap kartı (avatar, ad, UID, Authority Level).
-// lastfm.js ile aynı One UI kart motorunu (_card-kit.js) kullanır; palet avatardan türetilir.
+// Vercel serverless function - Arknights: Endfield hesap kartı (uygulama ikonu, ad, UID, Authority Level).
+// lastfm.js ile aynı One UI kart motorunu (_card-kit.js) kullanır; palet ikondan türetilir.
 //
-// Veri kaynağı: Enka Network herkese açık profil JSON'u (token/env var gerekmez).
+// Veri kaynakları (token/env var gerekmez):
+//   - Enka Network herkese açık profil JSON'u: ad, UID, seviye
+//   - iTunes Lookup API: Endfield uygulama ikonu (güncel sürümü her seferinde çekilir)
 //
 // Kullanım:
 //   <img src="https://kehribar.vercel.app/api/endfield" alt="Arknights: Endfield" />
@@ -18,13 +20,9 @@ import {
 
 const ENKA_USER = "Kehribar";
 const ENKA_HASH = "2d76e1";
+const APP_STORE_ID = "6752642477"; // Arknights: Endfield (App Store)
 const MAX_LEVEL = 60; // Endfield'de Authority Level üst sınırı
-const BRAND_SWATCH = [250, 200, 40]; // avatar alınamazsa Endfield sarısı
-
-// Enka JSON'u avatarı yalnızca sayısal id (userAvatarId) olarak veriyor; dosya adı id'den
-// türetilemiyor (ör. 12 -> icon_chr_0012_avywen). Avatarını oyunda değiştirirsen bu yolu
-// Enka profil sayfasındaki Endfield avatarının adresiyle güncelle.
-const AVATAR_URL = "https://enka.network/ui/ef/charremoteicon/icon_chr_0012_avywen.png";
+const BRAND_SWATCH = [250, 200, 40]; // ikon alınamazsa Endfield sarısı
 
 const TEXT = {
   tr: { label: "Arknights: Endfield · Yetki seviyesi" },
@@ -55,11 +53,27 @@ async function getProfile() {
   }
 }
 
+async function getAppIcon() {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 3000);
+  try {
+    const res = await fetch(`https://itunes.apple.com/lookup?id=${APP_STORE_ID}`, { signal: ctrl.signal });
+    if (!res.ok) return null;
+    const data = await res.json();
+    const url = data?.results?.[0]?.artworkUrl512 || data?.results?.[0]?.artworkUrl100;
+    return url ? await fetchImage(url) : null;
+  } catch (_) {
+    return null;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 export default async function handler(req, res) {
   const { lang, mode } = readParams(req);
   const t = TEXT[lang];
 
-  const [profile, art] = await Promise.all([getProfile(), fetchImage(AVATAR_URL)]);
+  const [profile, art] = await Promise.all([getProfile(), getAppIcon()]);
   const level = profile?.level ?? null;
   const name = profile?.name || "Endfield";
   const uid = profile?.uid ? `UID ${profile.uid}` : "";
@@ -84,7 +98,7 @@ export default async function handler(req, res) {
   const artEl = art
     ? `<image href="data:${art.mime};base64,${art.buf.toString("base64")}" x="12" y="12" width="56" height="56" clip-path="url(#art-clip)" preserveAspectRatio="xMidYMid slice"/>`
     : `<rect class="tint" x="12" y="12" width="56" height="56" rx="14"/>
-       <text class="accText" x="40" y="49" font-size="24" font-weight="800" text-anchor="middle">${escapeXml(Array.from(name)[0] || "E")}</text>`;
+       <text class="accText" x="40" y="49" font-size="24" font-weight="800" text-anchor="middle">E</text>`;
 
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${CARD_W}" height="${CARD_H}" viewBox="0 0 ${CARD_W} ${CARD_H}" role="img" aria-label="${aria}">
   <title>${aria}</title>
