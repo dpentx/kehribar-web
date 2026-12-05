@@ -41,4 +41,62 @@ F droid = {
   type = "translation";
 };
 
+# bot: SmartMort91/metroskin — default branch'e giren commit
+metroskin = {
+  url = "https://github.com/SmartMort91/metroskin";
+  icon = "icons/metroskin.png";
+  type = "contribution";
+};
 
+# bot: aizul27/Muzz — default branch'e giren commit
+Muzz = {
+  url = "https://github.com/aizul27/Muzz";
+  icon = "icons/muzz.png";
+  type = "contribution";
+};
+
+# bot: nikohoshi/siren — default branch'e giren commit
+siren = {
+  url = "https://github.com/nikohoshi/siren";
+  icon = "icons/siren.png";
+  desc_en = "SIREN: Android music app with a vinyl Deck. Modified version of Metrolist (GPL-3.0).";
+  type = "contribution";
+};
+
+# bot: nekotopup/utako — default branch'e giren commit
+utako = {
+  url = "https://github.com/nekotopup/utako";
+  icon = "icons/utako.png";
+  type = "contribution";
+};
+
+# bot: AshiVered/PureMusic — default branch'e giren commit
+PureMusic = {
+  url = "https://github.com/AshiVered/PureMusic";
+  icon = "icons/puremusic.png";
+  desc_en = "Freedom YouTube Music client for Android";
+  type = "contribution";
+};
+
+# bot: derangedchief-crypto/X-Music — default branch'e giren commit
+X-Music = {
+  url = "https://github.com/derangedchief-crypto/X-Music";
+  icon = "icons/x-music.png";
+  desc_en = "X-Music — based on Metrolist (GPL-3.0)";
+  type = "contribution";
+};
+
+# bot: nekotopup/utako-release — default branch'e giren commit
+utako-release = {
+  url = "https://github.com/nekotopup/utako-release";
+  icon = "icons/utako-release.png";
+  desc_en = "Release builds for UtaKo";
+  type = "contribution";
+};
+
+# bot: NellDevSh/Aethers — default branch'e giren commit
+Aethers = {
+  url = "https://github.com/NellDevSh/Aethers";
+  icon = "icons/aethers.png";
+  type = "contribution";
+};
