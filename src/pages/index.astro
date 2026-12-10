@@ -1,8 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import UiIcon from '../components/UiIcon.astro';
-import { fetchGithubStats, fetchMostActiveRepo, attachRepoDescriptions } from '../lib/github';
-import { loadNow, nowText } from '../lib/now';
+import { fetchGithubStats, attachRepoDescriptions } from '../lib/github';
 import { loadContributions } from '../lib/contributions';
 import { getCollection } from 'astro:content';
 import { langPath } from '../lib/i18n';
@@ -11,12 +10,10 @@ import ContribTile from '../components/ContribTile.astro';
 
 const lang = 'tr' as const;
 
-const [stats, blogAll, now, contributions, activeRepo] = await Promise.all([
+const [stats, blogAll, contributions] = await Promise.all([
     fetchGithubStats(),
     getCollection('blog'),
-    loadNow(),
     loadContributions(),
-    fetchMostActiveRepo(),
 ]);
 
 const posts = blogAll
@@ -55,11 +52,6 @@ const nixCode = `{
     </section>
 
     <div class="chips">
-        {activeRepo ? (
-            <a class="chip now" href={activeRepo.url} target="_blank" rel="noopener noreferrer"><span class="dot"></span>şu an uğraşılan proje: <strong>{activeRepo.name}</strong></a>
-        ) : (
-            <span class="chip now wrap"><span class="dot"></span><span><b>şu an:</b> {nowText(now, lang)}</span></span>
-        )}
         {posts.length > 0 && <span class="chip"><b class="num">{posts.length}</b> blog yazısı</span>}
         {stats.repoCount > 0 && <span class="chip"><b class="num">{stats.repoCount}</b> repo</span>}
         {stats.starCount > 0 && <span class="chip"><b class="num">{stats.starCount}</b> yıldız</span>}
