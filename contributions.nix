@@ -41,4 +41,63 @@ F droid = {
   type = "translation";
 };
 
+# bot: vinayakvarun/newplaytest — default branch'e giren commit
+newplaytest = {
+  url = "https://github.com/vinayakvarun/newplaytest";
+  icon = "icons/newplaytest.png";
+  type = "contribution";
+};
 
+# bot: Davb0/midnight — default branch'e giren commit
+midnight = {
+  url = "https://github.com/Davb0/midnight";
+  icon = "icons/midnight.png";
+  type = "contribution";
+};
+
+# bot: idzamshah79-gif/v2 — default branch'e giren commit
+v2 = {
+  url = "https://github.com/idzamshah79-gif/v2";
+  icon = "icons/v2.png";
+  desc_en = "Public backup of Metrolist project";
+  type = "contribution";
+};
+
+# bot: ml1cy/metroxmb — default branch'e giren commit
+metroxmb = {
+  url = "https://github.com/ml1cy/metroxmb";
+  icon = "icons/metroxmb.png";
+  desc_en = "Metrolist with a PS3 XMB UI";
+  type = "contribution";
+};
+
+# bot: AshiVered/PureMusic — default branch'e giren commit
+PureMusic = {
+  url = "https://github.com/AshiVered/PureMusic";
+  icon = "icons/puremusic.png";
+  desc_en = "Freedom YouTube Music client for Android";
+  type = "contribution";
+};
+
+# bot: rainierjeperez/wav0 — default branch'e giren commit
+wav0 = {
+  url = "https://github.com/rainierjeperez/wav0";
+  icon = "icons/wav0.png";
+  desc_en = "WAV0: cliente de YouTube Music para Android y escritorio, basado en Metrolist";
+  type = "contribution";
+};
+
+# bot: sahoosoumyadarsil-droid/music — default branch'e giren commit
+music = {
+  url = "https://github.com/sahoosoumyadarsil-droid/music";
+  icon = "icons/music.png";
+  type = "contribution";
+};
+
+# bot: Apil064/sonora-native — default branch'e giren commit
+sonora-native = {
+  url = "https://github.com/Apil064/sonora-native";
+  icon = "icons/sonora-native.png";
+  desc_en = "A free youtube music client app";
+  type = "contribution";
+};
